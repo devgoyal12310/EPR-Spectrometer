@@ -20,7 +20,7 @@ parameters.seq_offset_ns = 400
 parameters.pi_by_two_pulse_ns = 20
 parameters.gap_len1_ns = 300
 parameters.pi_pulse_ns = parameters.pi_by_two_pulse_ns
-parameters.trigger_offset_ns = 100
+parameters.trigger_offset_ns = 100 # Use 100 or more
 parameters.switch_pulse_ns = 300
 
 

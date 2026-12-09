@@ -132,124 +132,110 @@ class EPRHardware:
         self.device.sigouts[0].offset(float(i_offset))
         self.device.sigouts[1].offset(float(q_offset))
 
-    def run(self,parameters,seq_prog_pos,seq_prog_neg,seq_prog_1,mw_hahn_echo,rf_hahn_echo,phase_cycle=True):
+    def run(self,parameters,seq_prog_pos,seq_prog_neg,seq_prog_1,mw_hahn_echo,rf_hahn_echo,phase_cycle=True,seq_prog_pos_neg=None,seq_prog_neg_neg=None):
 
         # Change for different Channel Acquisition
-        channels = [1, 2,3,4]
+        channels = [1, 2, 3, 4]
 
-        self.Osc.oscilloscope_init(parameters.shots_number)
+        # Phase Cycles
+        sequences = [seq_prog_pos]
 
-        time.sleep(1)  # Important to keep
+        if seq_prog_pos_neg is not None and seq_prog_neg_neg is not None:
+            sequences.extend([seq_prog_neg,
+                seq_prog_pos_neg,
+                seq_prog_neg_neg
+            ])
+        else:
+            if phase_cycle == True:
+                sequences.extend([
+                    seq_prog_neg
+                ])
 
-        if self.Machine==0:
+        # Read Magnetic Field
+        if self.Machine == 0:
             self.field_before = self.read_magnetic_field()
 
-        # definition
+        # Define Devices and Sync
         device = self.device
-
-        # Time Calculator
-        t0 = time.perf_counter()
-
-        #Positive Phase Cycle
-
-        device.awgs[0].load_sequencer_program(seq_prog_pos)
-        device.awgs[1].load_sequencer_program(seq_prog_1)
+        self.session.sync()
 
         ## Initialize command table
-
         ct_schema = device.awgs[0].commandtable.load_validation_schema()
         ct_mw = CommandTable(ct_schema)
         ct_rf = CommandTable(ct_schema)
 
-
         mw_hahn_echo(ct_mw)
         rf_hahn_echo(ct_rf)
 
-        print(ct_mw.as_dict())
+        #print(ct_mw.as_dict())
+        results= [None] * len(sequences)
 
-        ## Upload command table
-
-        device.awgs[0].commandtable.upload_to_device(ct_mw)
-        device.awgs[1].commandtable.upload_to_device(ct_rf)
-        self.session.sync()
-
-
-        # Start both cores together so the two output pairs stay aligned.
-
-        device.awgs[0].enable_sequencer(single=True)
-        device.awgs[1].enable_sequencer(single=True)
-
-        if (self.time_checks == 1):
-            print((time.perf_counter() - t0), " Total Time to load Positive Cycle")
-            print("AWG started")
-            t0=time.perf_counter()
-
-        self.Osc.check_acquisition_status()
-
-        if (self.time_checks == 1):
-            print((time.perf_counter() - t0), " Time to average for the Oscilloscope Positive Cycle")
-            t0=time.perf_counter()
-
-        positive_result = self.Osc.scope_run(channels, parameters)
-
-        if (self.time_checks == 1):
-            print((time.perf_counter() - t0), " Time to save data Positive Cycle")
-            t0=time.perf_counter()
-
-        self.Osc.check_acquisition_status()
-
-
-        ## Second Negative Phase Cycle
-        if(phase_cycle):
+        for i in range(len(sequences)):
 
             self.Osc.oscilloscope_init(parameters.shots_number)
-            time.sleep(1)
+            time.sleep(1)  # Important to keep
 
             t0 = time.perf_counter()
 
-            device.awgs[0].load_sequencer_program(seq_prog_neg)
-            #device.awgs[1].load_sequencer_program(seq_prog_1)  #also incldue timeout
-
-            device.awgs[0].commandtable.upload_to_device(ct_mw)
-            #device.awgs[1].commandtable.upload_to_device(ct_rf)
-
+            # Upload sequence program
+            device.awgs[0].load_sequencer_program(sequences[i])
+            device.awgs[1].load_sequencer_program(seq_prog_1)
+            # Synchronize the two cores
             device.awgs[0].synchronization.enable(1)
             device.awgs[1].synchronization.enable(1)
 
+            ## Upload command table
+            device.awgs[0].commandtable.upload_to_device(ct_mw)
+            device.awgs[1].commandtable.upload_to_device(ct_rf)
+
+            # Start both cores together so the two output pairs stay aligned.
             device.awgs[0].enable_sequencer(single=True)
             device.awgs[1].enable_sequencer(single=True)
 
             if (self.time_checks == 1):
-                print((time.perf_counter() - t0), " Time to enable Sequencer Neagative Phase Cycle")
+                print((time.perf_counter() - t0), f" Total Time to load Phase Cycle {i+1}/{len(sequences)}")
+                print("AWG started")
                 t0=time.perf_counter()
 
             self.Osc.check_acquisition_status()
 
             if (self.time_checks == 1):
-                print((time.perf_counter() - t0), " Time to average for the Oscilloscope Negative Cycle")
+                print((time.perf_counter() - t0), f" Time to average for the Oscilloscope Phase Cycle {i+1}/{len(sequences)}")
                 t0=time.perf_counter()
 
-
-            negative_result =self.Osc.scope_run(channels,parameters)
+            results[i] = self.Osc.scope_run(channels, parameters)
 
             if (self.time_checks == 1):
-                print((time.perf_counter() - t0), " Time to Save Data")
+                print((time.perf_counter() - t0), f" Time to save data Phase Cycle {i+1}/{len(sequences)}")
+                t0=time.perf_counter()
 
-
-        else:
-            negative_result = positive_result
-
+        # Temperature and Magnetic Field Read
         if self.Machine == 0:
             self.field_after = self.read_magnetic_field()
             self.temp = self.read_temp()
 
-        return {
-            "temperature":self.temp,
-            "time": positive_result["time"],
-            "oscilloscope_time_step":positive_result["time_step"],
-            "positive_channel_data": positive_result["channel_data"],
-            "negative_channel_data": negative_result["channel_data"],
-            "field_before":self.field_before,
-            "field_after":self.field_after,
-            "Machine":self.Machine_Name,
+        result = {
+            "temperature": self.temp,
+            "time": results[0]["time"],
+            "oscilloscope_time_step": results[0]["time_step"],
+            "field_before": self.field_before,
+            "field_after": self.field_after,
+            "Machine": self.Machine_Name,
+            "phase_cycle_count": len(sequences),
         }
+
+        result["positive_channel_data"]= results[0]["channel_data"]
+
+        if len(sequences) >=2:
+            result["negative_channel_data"] = results[1]["channel_data"]
+
+        if len(sequences) == 4:
+            result["neg_pi_positive_channel_data"] = (
+                results[2]["channel_data"]
+            )
+
+            result["neg_pi_negative_channel_data"] = (
+                results[3]["channel_data"]
+            )
+
+        return result

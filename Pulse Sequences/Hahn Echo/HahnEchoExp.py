@@ -190,7 +190,7 @@ class HahnEchoExp:
 
     def mw_hahn_echo(self, ct):
         self.pi_pulse_pos(ct, self.parameters.pi_by_two_amplitude, 0, 0)
-        self.pi_pulse_pos(ct, 2*self.parameters.pi_by_two_amplitude,  1, 1)
+        self.pi_pulse_pos(ct, self.parameters.pi_amplitude,  1, 1)
         self.pi_pulse_pos(ct, 0.0,  2, 2)
         self.pi_pulse_pos(ct,-self.parameters.pi_by_two_amplitude,  0, 3)
 
