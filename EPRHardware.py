@@ -106,6 +106,7 @@ class EPRHardware:
 
         self.device.sigouts[0].on(1)
         self.device.sigouts[1].on(1)
+        self.device.sigouts[2].on(1)
 
         self.device.system.synchronization.source(0)
         self.device.awgs[0].synchronization.enable(1)
