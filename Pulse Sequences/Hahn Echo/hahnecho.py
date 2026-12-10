@@ -5,7 +5,7 @@ from EPRHardware import EPRHardware
 parameters = HahnEchoParameters()
 
 # Initialization of instruments
-parameters.pulse_freq = 100e6
+parameters.pulse_freq = 10e6
 parameters.mw_freq = 9.701 #9.6932
 
 hardware = EPRHardware(parameters) # Should be kept after frequencies
@@ -25,13 +25,13 @@ parameters.switch_pulse_ns = 300
 
 
 # Acquisition
-parameters.shot_repetition_time_ns = 0.1e6
-parameters.shots_number = 50000
+parameters.shot_repetition_time_ns = 1e6
+parameters.shots_number = 128
 
 # MW amplitudes
 
-parameters.pi_amplitude = 0 #0.6 #0.75
-parameters.pi_by_two_amplitude =0 #0.5*parameters.pi_amplitude
+parameters.pi_amplitude = 0.1 #0.6 #0.75
+parameters.pi_by_two_amplitude =0.5 #0.5*parameters.pi_amplitude
 
 
 parameters.filename ="Ni_bpyBr_C45_7p0K_test_" +\

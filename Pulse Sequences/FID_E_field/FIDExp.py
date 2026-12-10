@@ -259,7 +259,7 @@ class FIDExp:
             if parameters.e_field_type.strip().lower() == "pulse":
                 e_field_section_1_left_zeros = seq_offset_samples + e_field_offset_samples
                 e_field_section_1_right_zeros = mw_section_1_samples - e_field_section_1_left_zeros - 240
-                e_field_1 = f"join(zeros({e_field_section_1_left_zeros},rect({240},1.0),zeros({e_field_section_1_right_zeros})));"
+                e_field_1 = f"join(zeros({e_field_section_1_left_zeros}),rect({240},1.0),zeros({e_field_section_1_right_zeros}));"
 
                 if(e_field_section_1_left_zeros<0):
                     raise ValueError(f"Increase sequence offset by atleast {-e_field_section_1_left_zeros} samples")
@@ -269,7 +269,7 @@ class FIDExp:
             elif parameters.e_field_type.strip().lower() == "fid":
                 e_field_section_3_left_zeros = e_field_offset_samples
                 e_field_section_3_right_zeros = mw_section_3_samples - e_field_section_3_left_zeros - 240
-                e_field_3 = f"join(zeros({e_field_section_3_left_zeros},rect({240},1.0),zeros({e_field_section_3_right_zeros})));"
+                e_field_3 = f"join(zeros({e_field_section_3_left_zeros}),rect({240},1.0),zeros({e_field_section_3_right_zeros}));"
 
                 if(e_field_section_3_left_zeros<0):
                     raise ValueError(f"Trigger Offset for FID trigger cannot be negative")

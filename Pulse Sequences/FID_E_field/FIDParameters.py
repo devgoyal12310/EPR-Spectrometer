@@ -23,8 +23,8 @@ class FIDParameters():
         self.pulse_freq = 0
 
         self.pi_by_two_amplitude = 0.5
-        self.oscilloscope_wait_time = ((self.seq_offset_ns +self.pi_by_two_pulse_ns + self.gap_len1_ns
-                                       + self.pi_pulse_ns+self.switch_pulse_ns + 1000 + self.shot_repetition_time_ns) * self.shots_number) /1e9
+        self.oscilloscope_wait_time = ((self.seq_offset_ns +self.pi_by_two_pulse_ns +
+                                       +self.switch_pulse_ns + 1000 + self.shot_repetition_time_ns) * self.shots_number) /1e9
 
     def to_dict(self):
         return {

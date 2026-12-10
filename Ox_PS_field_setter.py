@@ -2,7 +2,7 @@ import time
 from HardwareFiles.PS10360 import PS10360
 
 magnet = PS10360()
-field = 50 #3390.4
+field = 0 #3390.4
 # Minimum: 38.8 Gauss
 # Maximum: 8,829 Gauss
 

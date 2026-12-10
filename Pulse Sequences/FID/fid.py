@@ -19,18 +19,18 @@ hardware.set_iq_offset(0.01628,-0.03015)
 # Pulse sequence
 parameters.envelope="gaussian"
 parameters.seq_offset_ns = 400
-parameters.pi_by_two_pulse_ns = 20
+parameters.pi_by_two_pulse_ns = 200
 parameters.trigger_offset_ns = 100
 parameters.switch_pulse_ns = 300
+parameters.pi_by_two_amplitude = 0.5
 
 
 # Acquisition
-parameters.shot_repetition_time_ns = 0.1e6
-parameters.shots_number = 50000
+parameters.shot_repetition_time_ns = 1e6
+parameters.shots_number = 32
 
 # MW amplitudes
 
-parameters.pi_by_two_amplitude =0 #0.5*parameters.pi_amplitude
 
 
 parameters.filename ="Ni_bpyBr_C45_7p0K_test_" +\

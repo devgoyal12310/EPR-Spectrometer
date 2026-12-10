@@ -227,7 +227,7 @@ class FIDExp:
 
         # Detection Switch Durations
         detection_left_zeros_samples = switch_right_margin_samples
-        detection_duration_samples = detection_switch_width_samples
+        detection_duration_samples = detection_switch_half_width_samples
 
         mw_section_3_samples = (detection_left_zeros_samples + detection_duration_samples)
         amp_3_right_zeros_samples = (mw_section_3_samples - amp_right_margin_samples)
