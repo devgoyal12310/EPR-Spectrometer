@@ -1,7 +1,7 @@
 class CPMGParameters:
     def __init__(self):
 
-        self.save_directory = fr"Y:\DAQ\CondensedMatterGroups\Rest-Of-CM-DAQ-Groups\ArdavanGroup\Measurements\New_Code\CPMG"
+        self.save_directory = fr"Y:\DAQ\CondensedMatterGroups\Rest-Of-CM-DAQ-Groups\ArdavanGroup\Measurements\New_Code\CPMG_double_peak"
         self.envelope ="square"
         self.seq_offset_ns = 200
         self.pi_by_two_pulse_ns = 50

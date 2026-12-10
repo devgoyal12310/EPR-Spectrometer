@@ -1,6 +1,7 @@
 import numpy as np
 
-from EPRHardware import HahnEchoHardware
+from EPRHardware import EPRHardware
+#from EPRHardware import HahnEchoHardware
 
 
 class InversionRecoveryExp:

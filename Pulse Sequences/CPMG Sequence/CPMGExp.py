@@ -400,9 +400,9 @@ class CPMGExp:
         pi_by_two_pulse_i, pi_by_two_pulse_q = self.mw_iq_pulse(seq_offset_samples, pi_by_two_pulse_samples, 0,
                                                                 parameters.pulse_freq, "+X", 4.25, parameters.envelope)
         pi_pulse_i, pi_pulse_q = self.mw_iq_pulse(gap_len1_samples, pi_pulse_samples, 0,
-                                                                parameters.pulse_freq, "-Y", 4.25, parameters.envelope)
+                                                                parameters.pulse_freq, "-X", 4.25, parameters.envelope)
         cpmg_pulse_i, cpmg_pulse_q = self.mw_iq_pulse(cpmg_gap_len_samples, cpmg_pulse_samples, 0,
-                                                                parameters.pulse_freq, "-Y", 4.25, parameters.envelope)
+                                                                parameters.pulse_freq, "-X", 4.25, parameters.envelope)
 
 
         hpa_source_equal_switch = True  # put true if you want HPA to turn off between pulses with timings same as Source Switch

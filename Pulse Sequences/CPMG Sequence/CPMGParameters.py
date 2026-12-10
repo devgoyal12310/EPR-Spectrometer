@@ -42,6 +42,7 @@ class CPMGParameters:
             "mw_freq":self.mw_freq,
             "pi_pulse_duration": self.pi_pulse_ns,
             "pi_by_two_pulse_duration": self.pi_by_two_pulse_ns,
+            "pulse_freq": self.pulse_freq,
             "sequence_offset": self.seq_offset_ns,
             "gap_len1": self.gap_len1_ns,
             "data_start": self.data_start,

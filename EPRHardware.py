@@ -29,8 +29,14 @@ class EPRHardware:
             self.deviceID = "dev8606"
             self.OscID= "GPIB1::1"
             self.ITC = Oxford_ITC(15)
-            self.field_sensor_ip = "100.100.100.7"
-            self.field_sensor_session = requests.Session()
+
+            self.probe_in_use = False
+
+            if self.probe_in_use:
+                # remove # when you use the probe.
+                self.field_sensor_ip = "100.100.100.7" #
+                self.field_sensor_session = requests.Session()# remove # when you use the probe.
+
             self.Machine_Name = "Oxford"
             #self.set_iq_offset(0.01628,-0.03015)
 
@@ -70,8 +76,8 @@ class EPRHardware:
         self.device.system.awg.channelgrouping(0)
 
         self.temp = None
-        self.field_before = None
-        self.field_after = None
+        self.field_before = -1000000 #Default value. If the input is absent, it will give you 10,0000.... Gauss.
+        self.field_after = -1000000
 
         self.device.awgs[0].enable(0)
         self.device.awgs[1].enable(0)
@@ -135,14 +141,17 @@ class EPRHardware:
     def run(self,parameters,seq_prog_pos,seq_prog_neg,seq_prog_1,mw_hahn_echo,rf_hahn_echo,phase_cycle=True):
 
         # Change for different Channel Acquisition
-        channels = [1, 2,3,4]
+        channels = [1,2] # [1,2] for ch1 and ch2 only. [1,2,3,4] for ch1,...ch4.
 
         self.Osc.oscilloscope_init(parameters.shots_number)
 
         time.sleep(1)  # Important to keep
 
-        if self.Machine==0:
+        ## Remove # when you use the field probemeter=================
+        if self.Machine==0 and self.probe_in_use:
             self.field_before = self.read_magnetic_field()
+        # ================================================================
+
 
         # definition
         device = self.device
@@ -240,7 +249,8 @@ class EPRHardware:
             negative_result = positive_result
 
         if self.Machine == 0:
-            self.field_after = self.read_magnetic_field()
+            if self.probe_in_use:
+                self.field_after = self.read_magnetic_field() #Remove # when you use the probemeter
             self.temp = self.read_temp()
 
         return {
