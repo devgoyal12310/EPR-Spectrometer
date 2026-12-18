@@ -18,7 +18,7 @@ from PulseOptimizationParameters import PulseOptimizationParameters
 print(f"Import HahnEchoParameters: {time.perf_counter() - t:.6f} s")
 
 t = time.perf_counter()
-from EPRHardware import HahnEchoHardware
+from EPRHardware import EPRHardware
 print(f"Import HahnEchoHardware:   {time.perf_counter() - t:.6f} s")
 
 # operation

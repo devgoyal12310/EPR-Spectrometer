@@ -18,7 +18,7 @@ class EPRHardware:
 
     def __init__(self,parameters):
 
-        self.Machine = 0  # 0 for OXFORD , 1 for QMUL
+        self.Machine = 1  # 0 for OXFORD , 1 for QMUL
 
         self.time_checks = 0
 
@@ -221,6 +221,9 @@ class EPRHardware:
             if self.probe_in_use:
                 self.field_after = self.read_magnetic_field() #Remove # when you use the probemeter
             self.temp = self.read_temp()
+
+        else:
+            self.temp = -100000
 
         result = {
             "temperature": self.temp,

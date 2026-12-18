@@ -2,7 +2,7 @@ import time
 
 from InversionRecoveryExp import InversionRecoveryExp
 from InversionRecoveryParameters import InversionRecoveryParameters
-from EPRHardware import HahnEchoHardware
+from EPRHardware import EPRHardware
 from Sweep import Sweep
 import numpy as np
 
@@ -11,33 +11,31 @@ parameters = InversionRecoveryParameters()
 
 
 # Initialization of instruments
-parameters.mw_freq = 9.701 #9.68956
-parameters.B0_field = 0 #Setting nothing. Just to record the parameter.
+parameters.mw_freq = 9.6465 #9.68956
+parameters.B0_field = 2340 #Setting nothing. Just to record the parameter.
 parameters.pulse_freq = 100e6
 
 
-hardware = HahnEchoHardware(parameters) # Should be kept after frequencies
-hardware.set_iq_offset(0.01628,-0.03015)
+hardware = EPRHardware(parameters) # Should be kept after frequencies
+#hardware.set_iq_offset(0.01628,-0.03015)
 experiment = InversionRecoveryExp(parameters,hardware)
 
 # Pulse sequence
-parameters.envelope = 'gaussian'
-parameters.seq_offset_ns = 800
-parameters.pi_by_two_pulse_ns = 20
-parameters.gap_len1_ns = 300
+parameters.envelope = 'square'
+parameters.seq_offset_ns = 1000
+parameters.pi_by_two_pulse_ns = 200
+parameters.gap_len1_ns = 1200
 parameters.pi_pulse_ns = parameters.pi_by_two_pulse_ns
-parameters.trigger_offset_ns = 100
-parameters.switch_pulse_ns = 300
+parameters.trigger_offset_ns = 300
+parameters.switch_pulse_ns = 1500
 
 # Acquisition
-parameters.shot_repetition_time_ns = 0.2e6
-parameters.shots_number = 16000
-parameters.data_start = 1
-parameters.data_stop = 2500
+parameters.shot_repetition_time_ns = 20e6
+parameters.shots_number = 512
 
 # MW amplitudes
-parameters.pi_amplitude = 0.6
-parameters.pi_by_two_amplitude = 0.6*0.5
+parameters.pi_amplitude = 0.051
+parameters.pi_by_two_amplitude = 0.102
 
 
 #Inversion Pulse Parameters
@@ -55,6 +53,14 @@ parameters.filename = f"Ni_bpyBr_C45_3p9K_T1_B0_" + \
                       "{:.1f}".format(parameters.B0_field).replace('.', 'p') + "_G" + \
                       "_Tdelay_from_" + "{:.3f}".format(sweep_value_min).replace('.', 'p') + "ns_to" + \
                       "{:.3f}".format(150).replace('.', 'p')+ "us_"
+parameters.filename = f"Trensal_test_perp_T1_5K_"
+
+#range_parameters = np.round(np.logspace(np.log10(1e3),np.log10(20e6),50)).astype(int)
+
+range_parameters = np.round(np.logspace(np.log10(1e3),np.log10(20e6),60)).astype(int)
+
+
+
 
 sweep = Sweep(
     experiment_class=InversionRecoveryExp,
@@ -62,15 +68,7 @@ sweep = Sweep(
     hardware=hardware,
     parameter_name="inversion_recovery_time_ns",
     #sweep_values=np.concatenate([np.linspace(0, 0.2, 80)])
-    sweep_values=np.concatenate([
-        np.arange(1000, 3000, 500),
-        np.arange(3000, 8000, 2500),
-        np.arange(8000, 15000, 5000),
-        np.arange(15000, 20000, 10000),
-        np.arange(20000, 60001, 20000),
-        np.array([75000, 100000, 125000, 150000, 200000, 250000])
-
-    ])
+    sweep_values= range_parameters
 
 )
 

@@ -1,8 +1,8 @@
 class HahnEchoParameters():
     def __init__(self):
 
-        #self.save_directory = fr"D:\Data\NewCodeData\Spin Echo" # for QMUL
-        self.save_directory = fr"Y:\DAQ\CondensedMatterGroups\Rest-Of-CM-DAQ-Groups\ArdavanGroup\Measurements\New_Code\Spin_echo"    #"H:\Data\NewCodeData\Spin Echo"
+        self.save_directory = fr"D:\Data\NewCodeData\Spin Echo" # for QMUL
+        #self.save_directory = fr"Y:\DAQ\CondensedMatterGroups\Rest-Of-CM-DAQ-Groups\ArdavanGroup\Measurements\New_Code\Spin_echo"    # For Oxford
 
         self.envelope="Gaussian"
         self.seq_offset_ns = 200

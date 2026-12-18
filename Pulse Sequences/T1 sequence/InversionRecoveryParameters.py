@@ -1,6 +1,9 @@
 class InversionRecoveryParameters():
     def __init__(self):
 
+        #self.save_directory = fr"Y:\DAQ\CondensedMatterGroups\Rest-Of-CM-DAQ-Groups\ArdavanGroup\Measurements\New_Code\InversionRecovery"
+        self.save_directory = fr"D:\Data\NewCodeData\Inversion Recovery"
+
         self.mw_freq = 9.68
         self.B0_field = 3400
         self.envelope = "square"
@@ -13,7 +16,6 @@ class InversionRecoveryParameters():
         self.trigger_offset_ns = 500
         self.switch_pulse_ns = 1000
         self.filename ="test"
-        self.save_directory = fr"Y:\DAQ\CondensedMatterGroups\Rest-Of-CM-DAQ-Groups\ArdavanGroup\Measurements\New_Code\InversionRecovery"
 
         self.inversion_pulse_ns = 50
         self.inversion_pulse_amplitude = 1.0

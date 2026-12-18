@@ -7,13 +7,13 @@ class HahnEchoExp:
         self.hardware = hardware
 
         #Sequence margins
-        self.amp_left_margin_ns = 100
-        self.amp_right_margin_ns = 20
+        self.amp_left_margin_ns = 500
+        self.amp_right_margin_ns = 300
 
-        self.source_switch_left_margin_ns = 50 #200
-        self.source_switch_right_margin_ns = 20 #200
+        self.source_switch_left_margin_ns = 100 #200
+        self.source_switch_right_margin_ns = 100 #200
 
-        self.switch_right_margin_ns = 40 #500
+        self.switch_right_margin_ns = 400 #500
         self.exp_type = "hahn_echo_"
 
     def ns_to_samples(self, ns: float, fs_hz: float = 2.4e9, multiple: int = 16) -> int:
@@ -190,7 +190,7 @@ class HahnEchoExp:
 
     def mw_hahn_echo(self, ct):
         self.pi_pulse_pos(ct, self.parameters.pi_by_two_amplitude, 0, 0)
-        self.pi_pulse_pos(ct, self.parameters.pi_amplitude,  1, 1)
+        self.pi_pulse_pos(ct, 2*self.parameters.pi_by_two_amplitude,  1, 1)
         self.pi_pulse_pos(ct, 0.0,  2, 2)
         self.pi_pulse_pos(ct,-self.parameters.pi_by_two_amplitude,  0, 3)
 
